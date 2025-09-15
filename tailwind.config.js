@@ -1,4 +1,4 @@
-import {heroui} from "@heroui/theme"
+import { heroui } from "@heroui/theme"
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -13,5 +13,20 @@ export default {
     extend: {},
   },
   darkMode: "class",
-  plugins: [heroui()],
+  plugins: [heroui({
+    defaultTheme: "light", // default theme from the themes object
+    defaultExtendTheme: "light", // default theme to extend on custom themes
+    themes: {
+      light: {
+        colors: {
+          primary: {
+            DEFAULT: '#FF4405',
+          },
+          secondary: {
+          DEFAULT: "#475467",
+        },
+        }, // light theme colors
+      },
+    },
+  })],
 }
